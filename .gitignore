@@ -4,3 +4,7 @@ __pycache__/
 mlruns/
 mlflow.db
 airflow/
+airflow_home/
+.venv-dataops/
+data/airflow/
+data/published/
