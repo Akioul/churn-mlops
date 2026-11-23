@@ -8,3 +8,8 @@ airflow_home/
 .venv-dataops/
 data/airflow/
 data/published/
+mlflow.db
+mlruns/
+model/
+.venv/
+.venv-dataops/
