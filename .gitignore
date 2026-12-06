@@ -13,3 +13,5 @@ mlruns/
 model/
 .venv/
 .venv-dataops/
+.pytest_cache/
+airflow_ci/

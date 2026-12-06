@@ -1,0 +1,13 @@
+.venv
+.venv-dataops
+.git
+.dvc
+mlruns
+mlflow.db
+airflow_home
+data
+dags
+tests
+scripts
+__pycache__
+*.pyc
