@@ -96,3 +96,27 @@ jobs:
           attendus = {"dataops_preparation", "mlops_entrainement"}
           assert attendus <= set(bag.dag_ids), "DAG manquant : %s" % (attendus - set(bag.dag_ids))
           PY
+
+  publish:
+    needs: [modele-api, dags-airflow]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: model
+          path: model
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build et push
+        run: |
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/churn-api:1.0
+          docker build -t $IMAGE .
+          docker push $IMAGE
